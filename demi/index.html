@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycle Owner Details</title>
+</head>
+<body>
+<h3>Cycle Owner Details</h3>
+=============================
+<p><b>Owner Name Enter :</b>
+
+    <input type="text" id="ownerNameInput" placeholder="Enter Owner Name">
+    <input type="text" id="bike-model" placeholder="Model of bike">
+    <input type="number" id="model-year" placeholder="Model Year">
+    <input type="text" id="model-color" placeholder="Model Color">
+    <button id="submitBtn">Submit</button>
+    <br>
+<div id="owner-details"></div>
+<div id="ownerName"></div>
+<div id="bikemodel"></div>
+<div id="modelyear"></div>
+<div id="modelcolor"></div>
+
+    <script type="module">
+        import { cycleShope }  from "./main.js";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const ownerDetails = document.getElementById("owner-details");
+            const ownerName = document.getElementById("ownerName");
+            const bikeModel = document.getElementById("bikemodel");
+            const modelYear = document.getElementById("modelyear");
+            const modelColor = document.getElementById("modelcolor");
+
+            const ownerNameInput = document.getElementById("ownerNameInput");
+            const bikeModelInput = document.getElementById("bike-model");
+            const modelYearInput = document.getElementById("model-year");
+            const modelColorInput = document.getElementById("model-color");
+
+            document.getElementById("submitBtn").addEventListener("click", () => {
+                const newOwnerName = ownerNameInput.value;
+                const newBikeModel = bikeModelInput.value;
+                const newModelYear = parseInt(modelYearInput.value);
+                const newModelColor = modelColorInput.value;
+
+                // Create new instance of cycleShope
+                const cycle = new cycleShope(newOwnerName, newBikeModel, newModelYear, newModelColor);
+
+                // Display the details
+                ownerName.innerHTML = " Owner Name: " + "<b>" + cycle.ownerName + "</b>";
+                bikeModel.innerHTML = " <b> Bike Model: </b>" + "<b>" + cycle.cycleName + "</b>";
+                modelYear.innerHTML = " <b> Model Age: </b>" + "<b>" + cycle.modelyrsNew() + " years</b>";
+                modelColor.innerHTML = " <b> Model Color: </b>" + "<b>" + cycle.color + "</b>";
+
+                // Output to console
+                console.log(`Cycle owner Details \n ===================\n`);
+                console.log("owner : " + cycle.ownerName +
+                    "\ncycle Name : " + cycle.cycleName + 
+                    "\nmodel yrs : " + cycle.modelyrsNew() + 
+                    "\nColor :" + cycle.color);
+            });
+        });
+    </script>
+</body>
+</html>
